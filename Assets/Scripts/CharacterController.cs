@@ -69,6 +69,18 @@ public class CharacterController : MonoBehaviour
         if (anim != null)
         {
             float speed = Mathf.Abs(moveInput.y);
+            anim.SetFloat(moveParameter, speed);
+            anim.SetBool(crouchParameter, isCrouching);
+            if (isUsingHandgun)
+            {
+                anim.SetInteger(weaponTypeParameter, 1); 
+                handgun.SetActive(true);
+            }
+            else
+            {
+                anim.SetInteger(weaponTypeParameter, 0); 
+                handgun.SetActive(false);
+            }
         }
     }
 }
